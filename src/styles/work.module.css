@@ -1,5 +1,5 @@
 .workPage {
-  background-color: burlywood;
+  background-color: var(--clr-white);
 }
 
 .projectGalleryContainer {

@@ -23,7 +23,11 @@ const navItems = [
   },
 ];
 
-export const Header = () => {
+type HeaderProps = {
+  onWhite?: boolean;
+};
+
+export const Header = ({ onWhite = false }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [
     scrolledMoreThanWindowInnerHeight,
@@ -103,7 +107,7 @@ export const Header = () => {
         </div>
       </div>
       <Nav isOpen={isOpen} />
-      <nav className={styles.nav}>
+      <nav className={`${styles.nav} ${onWhite ? styles.onWhite : ""}`}>
         <Copyright />
         <li className={styles.menuLabel}>
           <FlipLink

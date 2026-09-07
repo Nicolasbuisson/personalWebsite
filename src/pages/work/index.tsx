@@ -16,7 +16,7 @@ export default function Work() {
       </Head>
       <Curve>
         <div className={styles.workPage}>
-          <Header />
+          <Header onWhite />
           <div className={styles.projectGalleryContainer}>
             <ProjectGallery />
           </div>
