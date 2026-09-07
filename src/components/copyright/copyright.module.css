@@ -57,3 +57,17 @@
 .logo:hover .buisson {
   transform: translateX(-9.75ch);
 }
+
+@media (width > 880px) {
+  .logo:hover .name {
+    padding-right: 3ch;
+  }
+
+  .logo:hover .nico {
+    transform: translateX(-6.5ch);
+  }
+
+  .logo:hover .buisson {
+    transform: translateX(-9.55ch);
+  }
+}
