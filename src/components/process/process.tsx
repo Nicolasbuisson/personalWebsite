@@ -17,28 +17,28 @@ const NODE_Y = [81.625, 244.875, 408.125, 571.375];
 
 const steps: IProcessSteps[] = [
   {
-    number: "01",
+    number: "1.",
     title: "Discovery Call",
     subtitle: "30 Min",
     content:
       "A free 30-minute call. I learn about your business, your customers and what success looks like. No commitment, no sales pitch.",
   },
   {
-    number: "02",
+    number: "2.",
     title: "Proposal & Quote",
     subtitle: "30 Min",
     content:
       "A free 30-minute call. I learn about your business, your customers and what success looks like. No commitment, no sales pitch.",
   },
   {
-    number: "03",
+    number: "3.",
     title: "Design & Build",
     subtitle: "30 Min",
     content:
       "A free 30-minute call. I learn about your business, your customers and what success looks like. No commitment, no sales pitch.",
   },
   {
-    number: "04",
+    number: "4.",
     title: "Deploy & Handover",
     subtitle: "30 Min",
     content:
@@ -54,10 +54,16 @@ const POP_BACK_DURATION = 0.03; // 130% -> 100%
 const STEP_DURATION = POP_OUT_DURATION + POP_BACK_DURATION;
 const STEP_SLIDE_DISTANCE = 60; // px the step travels in from its own side
 
-// for mobile, just do inView slide up processNode + processStep
+// Below 880px there is no curve to follow, so the rows simply rise into place
+// one after the other. Unlike the desktop timeline this one is not scrubbed —
+// it plays straight through the moment the heading comes into view.
+const MOBILE_SLIDE_DISTANCE = 50; // px each row travels up
+const MOBILE_DURATION = 0.5; // s for one row
+const MOBILE_STAGGER = 0.15; // s between one row and the next
 
 export const Process = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const nodeRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -66,8 +72,9 @@ export const Process = () => {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    // Below 880px the curve is hidden and the steps stack in one column, so
-    // there is no path to draw and no left/right to slide in from.
+    // 880px is where the layout flips, so the animation flips with it: above,
+    // the curve is drawn and the steps come in from their own lane; below, the
+    // svg is hidden and everything stacks into a single column.
     const mediaQuery = gsap.matchMedia();
     mediaQuery.add("(min-width: 880px)", () => {
       const path = pathRef.current;
@@ -151,12 +158,54 @@ export const Process = () => {
       });
     });
 
+    mediaQuery.add("(max-width: 879px)", () => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          // "How I work" is the first thing in the header, and the global reset
+          // zeroes margins, so the header's top edge is the heading's top edge.
+          trigger: headerRef.current,
+          // Fires as that edge crosses into the top quarter of the viewport.
+          start: "top 25%",
+          // A reveal rather than a scrub: play it through and leave it alone,
+          // so scrolling back up doesn't rewind the steps.
+          once: true,
+        },
+      });
+
+      // Each node rises together with the step it belongs to — on this layout
+      // the two sit on the same line — and each pair starts a beat after the
+      // one above it.
+      nodeRefs.current.forEach((node, index) => {
+        const step = stepRefs.current[index];
+        if (!node || !step) return;
+
+        // xPercent/yPercent are pinned to 0 rather than left unstated. On the
+        // desktop layout GSAP folds .processNode's `translate: -50% -50%` into
+        // its own transform cache and neutralises the css with an inline
+        // `translate: none`. Resizing down runs this tween against that cache,
+        // and since it only names `y`, GSAP rewrites the whole matrix and
+        // re-applies the stale -50% — parking every node 6px up and 6px left of
+        // its step. Naming them here keeps this layout's geometry self-contained.
+        timeline.fromTo(
+          [node, step],
+          { autoAlpha: 0, y: MOBILE_SLIDE_DISTANCE, xPercent: 0, yPercent: 0 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: MOBILE_DURATION,
+            ease: "power2.out",
+          },
+          index * MOBILE_STAGGER,
+        );
+      });
+    });
+
     return () => mediaQuery.revert();
   }, []);
 
   return (
     <section className={styles.processContainer} ref={sectionRef}>
-      <div className={styles.processHeader}>
+      <div className={styles.processHeader} ref={headerRef}>
         <div>
           <h2>How I work</h2>
           <h3>

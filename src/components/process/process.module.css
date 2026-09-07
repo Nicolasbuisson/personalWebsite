@@ -1,7 +1,7 @@
 .processContainer {
   margin-inline: auto;
   padding-block: var(--section-padding-block);
-  padding-inline: calc(var(--section-padding-inline) - 4rem);
+  padding-inline: var(--section-padding-inline);
 }
 
 .processHeader {
@@ -40,6 +40,7 @@
     justify-content: center;
     gap: clamp(1rem, 3vh, 2rem);
     padding-block: min(var(--section-padding-block), 4vh);
+    padding-inline: calc(var(--section-padding-inline) - 4rem);
   }
 
   .processMap {
@@ -169,7 +170,7 @@
     justify-self: start;
     align-self: start;
     translate: none;
-    margin-block-start: 0.4em;
+    margin-block-start: 0.3em;
     z-index: 1;
   }
 
