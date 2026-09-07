@@ -28,4 +28,5 @@
   color: white;
   font-size: 46px;
   text-align: center;
+  pointer-events: none;
 }

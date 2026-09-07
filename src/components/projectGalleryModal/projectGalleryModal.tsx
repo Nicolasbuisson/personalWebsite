@@ -11,22 +11,25 @@ interface IProjectGalleryModalProps {
   projects: IProjectGalleryItem[];
 }
 
+// `left`/`top` already put the node's top-left corner on the cursor, so the
+// transform only has to re-center it. No padding compensation here: the
+// listener converts the cursor into the gallery's local space instead.
 const scaleAnimation: Variants = {
   initial: {
     scale: 0,
-    x: "calc(-50% - var(--project-gallery-padding-inline))",
-    y: "calc(-50% - var(--project-gallery-padding-block)",
+    x: "-50%",
+    y: "-50%",
   },
   open: {
     scale: 1,
-    x: "calc(-50% - var(--project-gallery-padding-inline))",
-    y: "calc(-50% - var(--project-gallery-padding-block))",
+    x: "-50%",
+    y: "-50%",
     transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] },
   },
   closed: {
     scale: 0,
-    x: "calc(-50% - var(--project-gallery-padding-inline))",
-    y: "calc(-50% - var(--project-gallery-padding-block))",
+    x: "-50%",
+    y: "-50%",
     transition: { duration: 0.4, ease: [0.32, 0, 0.67, 1] },
   },
 };
@@ -60,11 +63,19 @@ export const ProjectGalleryModal = (props: IProjectGalleryModalProps) => {
 
     const modalEventListener = (e: MouseEvent) => {
       const { clientX, clientY } = e;
-      // account for scrollY when setting the modal's position
-      moveContainerX(clientX);
-      moveContainerY(clientY + window.scrollY);
-      moveCursorX(clientX);
-      moveCursorY(clientY + window.scrollY);
+      // Both nodes are `position: absolute`, so `left`/`top` resolve against
+      // `.projectGallery` (the nearest positioned ancestor), not the document.
+      // Subtracting the gallery's viewport rect converts the cursor into that
+      // local space -- which also folds in scroll and any ancestor translate
+      // (Curve's enter offset), so neither needs handling separately.
+      const bounds = containerRef.current?.offsetParent?.getBoundingClientRect();
+      const originX = bounds?.left ?? 0;
+      const originY = bounds?.top ?? 0;
+
+      moveContainerX(clientX - originX);
+      moveContainerY(clientY - originY);
+      moveCursorX(clientX - originX);
+      moveCursorY(clientY - originY);
     };
 
     window.addEventListener("mousemove", modalEventListener);
