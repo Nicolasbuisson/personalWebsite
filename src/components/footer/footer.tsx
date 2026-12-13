@@ -18,7 +18,6 @@ export const Footer = () => {
     offset: ["start end", "start start"],
   });
 
-  // 0.9 or 1 here must match css variable: --footer-height/--footer-container-height else scroll won't match up
   // make circle the same background as the previous section
   // look for footer inspo online...
   // maybe don't need footer to be 100vh???
@@ -41,7 +40,7 @@ export const Footer = () => {
             <div className={styles.footerCTA}>
               <div className={styles.footerCTAPictureContainer}>
                 <Image
-                  src={"/images/drone.jpg"}
+                  src={"/images/nico/footerProfile.jpg"}
                   alt="Nicolas profile picture"
                   height={80}
                   width={80}

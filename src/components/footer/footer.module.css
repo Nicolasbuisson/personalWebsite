@@ -1,7 +1,7 @@
 .footerContainer {
   --footer-svg-height: 10vh;
-  /* The footer's own content height. Used as the clip "window" and the
-     sticky element height. Tune this to the footer's real rendered height. */
+  /* Minimum footer height. The footer grows past this when its content is
+     taller (e.g. short desktop viewports where the 11vw copyright is large). */
   --footer-height: 100vh;
 
   --footer-content-subtitle-margin-block-end: 0.25rem;
@@ -28,9 +28,12 @@
   background-color: var(--clr-accent);
 }
 
+/* Height comes from the footer's content (no fixed height), so a footer taller
+   than the viewport is never clipped. flow-root stops the sticky container's
+   negative margin from collapsing through and pulling this box up. */
 .footerClipPathContainer {
   position: relative;
-  height: var(--footer-height);
+  display: flow-root;
   clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);
   width: 100%;
 }
@@ -44,16 +47,24 @@
   height: var(--footer-height);
 }
 
+/* Extends 100vh above the clip container (hidden by its clip-path) so the
+   sticky footer has room to stay pinned to the viewport bottom while the clip
+   window scrolls up over it. The spacer is a pseudo-element, not padding,
+   because sticky can't move into its container's padding. */
 .footerStickyContainer {
-  position: relative;
-  height: calc(100vh + var(--footer-height));
-  top: -100vh;
+  margin-top: -100vh;
+}
+
+.footerStickyContainer::before {
+  content: "";
+  display: block;
+  height: 100vh;
 }
 
 .footerSticky {
   position: sticky;
-  height: var(--footer-height);
-  top: calc(100vh - var(--footer-height));
+  bottom: 0;
+  min-height: var(--footer-height);
 }
 
 .footerCTA {
