@@ -1,7 +1,16 @@
 .main {
   position: relative;
+  /* New stacking context so the background image's negative z-index keeps it
+     above .main's background color but below the header and sliding text. */
+  isolation: isolate;
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background-color: burlywood;
+  /* Matches the photos' backdrop, shown while the image loads */
+  background-color: var(--clr-light-grey);
+}
+
+.background {
+  z-index: -1;
+  object-fit: cover;
 }

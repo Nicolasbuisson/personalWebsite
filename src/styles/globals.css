@@ -71,6 +71,7 @@ body {
   --clr-white: #ffffff;
   --clr-dark: #000;
 
+  --clr-light-grey: rgb(164, 174, 173);
   --clr-light-grey-text: #c0c0c0;
   --clr-body-bg: hsl(0, 0%, 100%);
   --clr-card-bg: hsl(10, 25%, 98%);
