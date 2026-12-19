@@ -18,11 +18,24 @@
 }
 
 .name {
+  /* soft edges live in padding so resting text isn't faded; the left one fills the gap after © so nothing shows under it */
+  --fade-left: 12px;
+  --fade-right: 1ch;
+
   position: relative;
   overflow: hidden;
   white-space: nowrap;
   margin-top: 0.125rem;
-  margin-left: 5px;
+  margin-right: calc(-1 * var(--fade-right));
+  padding-left: var(--fade-left);
+  padding-right: var(--fade-right);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent
+  );
   transition: var(--transition-animation);
 }
 
@@ -35,7 +48,7 @@
 
 .name p:nth-of-type(3) {
   position: absolute;
-  left: 13ch;
+  left: calc(13ch + var(--fade-left) + var(--fade-right));
 }
 
 .logo:hover .copyright {
@@ -43,11 +56,11 @@
 }
 
 .logo:hover .name {
-  padding-right: 2ch;
+  padding-right: calc(2ch + var(--fade-right));
 }
 
 .logo:hover .codeBy {
-  transform: translateX(-100%);
+  transform: translateX(calc(-100% - var(--fade-left)));
 }
 
 .logo:hover .nico {
@@ -55,12 +68,12 @@
 }
 
 .logo:hover .buisson {
-  transform: translateX(-9.75ch);
+  transform: translateX(calc(-9.75ch - var(--fade-right)));
 }
 
 @media (width > 880px) {
   .logo:hover .name {
-    padding-right: 3ch;
+    padding-right: calc(3ch + var(--fade-right));
   }
 
   .logo:hover .nico {
@@ -68,6 +81,6 @@
   }
 
   .logo:hover .buisson {
-    transform: translateX(-9.55ch);
+    transform: translateX(calc(-9.55ch - var(--fade-right)));
   }
 }
