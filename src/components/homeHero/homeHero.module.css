@@ -1,8 +1,7 @@
 .main {
+  /* No stacking context here (no isolation/z-index): the header's fixed burger
+     and menu live inside .main and must stack against the rest of the page. */
   position: relative;
-  /* New stacking context so the background image's negative z-index keeps it
-     above .main's background color but below the header and sliding text. */
-  isolation: isolate;
   height: 100vh;
   width: 100vw;
   overflow: hidden;
@@ -10,7 +9,8 @@
   background-color: var(--clr-light-grey);
 }
 
+/* `fill` makes this position: absolute, so it paints in DOM order with the
+   other positioned children; the header and sliding text come after it. */
 .background {
-  z-index: -1;
   object-fit: cover;
 }

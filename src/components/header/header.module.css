@@ -2,6 +2,8 @@
 .nav {
   --nav-clr: var(--clr-white);
 
+  /* positioned so it paints above the home hero's absolutely positioned background image */
+  position: relative;
   margin-top: 2rem;
   margin-inline-start: 1rem;
   margin-inline-end: 2rem;
@@ -93,16 +95,27 @@
 /* Header button */
 
 .header {
+  /* sizes keep the bars' 40% width on a whole pixel (32px / 24px) */
+  --burger-size: 80px;
+  --burger-offset: 30px;
+
   transform: scale(0);
-  padding: 30px;
+  padding: var(--burger-offset);
   position: fixed;
   right: 0;
   z-index: 101; /* because menu has z-index of 100 */
 }
 
+@media (width <= 540px) {
+  .header {
+    --burger-size: 60px;
+    --burger-offset: 20px;
+  }
+}
+
 .button {
-  width: 80px;
-  height: 80px;
+  width: var(--burger-size);
+  height: var(--burger-size);
   border-radius: 50%;
   background-color: var(--clr-accent);
   cursor: pointer;
