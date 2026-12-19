@@ -1,12 +1,18 @@
 "use client";
 import styles from "./preloader.module.css";
-import { useEffect, useRef } from "react";
+import { CSSProperties, useEffect, useRef } from "react";
 import { motion, Variants } from "framer-motion";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useWindowSize } from "@/hooks/useWindowSize";
 
 gsap.registerPlugin(SplitText);
+
+// Widths of the name's edge fades, shared by the CSS (--fade-left / --fade-right)
+// and the timeline, which slides the words past them. The left fade is also the
+// gap after ©; both match the Copyright component.
+const FADE_LEFT_PX = 12;
+const FADE_RIGHT_CH = 1;
 
 const slideUp: Variants = {
   initial: {
@@ -50,6 +56,12 @@ export const Preloader = () => {
     // Hand the opacity over to the individual chars now that they exist.
     gsap.set(codeByNicoRef.current, { opacity: 1 });
     gsap.set(split.chars, { opacity: 0 });
+    // Start the © at the right end of the logo so it travels the full text width
+    // at any font size. offsetWidth ignores transforms, so this is the layout width.
+    const logo = copyrightRef.current.parentElement!;
+    gsap.set(copyrightRef.current, {
+      x: logo.offsetWidth - copyrightRef.current.offsetWidth,
+    });
     //  Resetting to "" restores whatever the stylesheet says rather than forcing `default` over it.
     const timeline = gsap.timeline({
       onStart: () => {
@@ -81,7 +93,8 @@ export const Preloader = () => {
     );
     timeline.to(
       codeByRef.current,
-      { x: "-100%", duration: 0.6, ease: "power1.out" },
+      // clear the left fade too, so no sliver of "y" is left showing in it
+      { xPercent: -100, x: -FADE_LEFT_PX, duration: 0.6, ease: "power1.out" },
       ">0.35",
     );
     timeline.to(
@@ -91,15 +104,20 @@ export const Preloader = () => {
     );
     timeline.to(
       buissonRef.current,
-      { x: "-9.4ch", duration: 0.6, ease: "power1.out" },
+      { x: `${-9.75 - FADE_RIGHT_CH}ch`, duration: 0.6, ease: "power1.out" },
       "<",
     );
     // The mask is only as wide as "Code by Nico", so "Buisson" would land 2ch
     // past its right edge. Grow the mask in step with the slide: the text's
     // trailing edge stays outside the clip the whole way in, then arrives flush.
+    // The padding already holds the fade, so it grows from there.
     timeline.to(
       nameRef.current,
-      { paddingRight: "2ch", duration: 0.6, ease: "power1.out" },
+      {
+        paddingRight: `${2 + FADE_RIGHT_CH}ch`,
+        duration: 0.6,
+        ease: "power1.out",
+      },
       "<",
     );
     timeline.to(
@@ -147,9 +165,18 @@ export const Preloader = () => {
             >
               ©
             </span>
-            <span ref={nameRef} className={styles.preloaderName}>
+            <span
+              ref={nameRef}
+              className={styles.preloaderName}
+              style={
+                {
+                  "--fade-left": `${FADE_LEFT_PX}px`,
+                  "--fade-right": `${FADE_RIGHT_CH}ch`,
+                } as CSSProperties
+              }
+            >
               <span ref={codeByNicoRef} className={styles.preloaderCodeByNico}>
-                <span ref={codeByRef}>&nbsp;Code by&nbsp;</span>
+                <span ref={codeByRef}>Code by&nbsp;</span>
                 <span ref={nicoRef}>Nico</span>
               </span>
               <span ref={buissonRef} className={styles.preloaderBuisson}>

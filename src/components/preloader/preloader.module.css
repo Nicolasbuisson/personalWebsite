@@ -37,15 +37,29 @@
   }
 }
 
+/* Starting x is measured in the timeline so it scales with the text width */
 .preloaderCopyrightSymbol {
   opacity: 0;
-  transform: translateX(300);
 }
 
+/* Soft edges instead of a hard clip, like the Copyright component. The left fade
+   fills the gap after ©; the right one lives in padding (cancelled by the negative
+   margin) so resting text isn't faded. --fade-left / --fade-right are set inline
+   from FADE_LEFT_PX / FADE_RIGHT_CH, since the GSAP timeline uses the same values. */
 .preloaderName {
   overflow: hidden;
   position: relative;
   white-space: nowrap;
+  margin-right: calc(-1 * var(--fade-right));
+  padding-left: var(--fade-left);
+  padding-right: var(--fade-right);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-left),
+    #000 calc(100% - var(--fade-right)),
+    transparent
+  );
 }
 
 .preloaderCodeByNico {
@@ -54,5 +68,5 @@
 
 .preloaderBuisson {
   position: absolute;
-  left: 13ch;
+  left: calc(13ch + var(--fade-left) + var(--fade-right));
 }
