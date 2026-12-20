@@ -76,7 +76,9 @@
   flex-direction: column;
 }
 
-.footerCTA h1 {
+.footerCTA h2 {
+  font-size: var(--fs-h1);
+  font-weight: 700;
   line-height: 1.1;
 }
 

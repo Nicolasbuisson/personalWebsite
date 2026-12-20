@@ -20,11 +20,11 @@ export const Footer = () => {
 
   // make circle the same background as the previous section
   // look for footer inspo online...
-  // maybe don't need footer to be 100vh???
   const circleHeight = useTransform(scrollYProgress, [0, 1], [50, 0]);
   // Dennis has a button that leads to contact page, which then shows a form...
   // probably want to do the same
-  // create codebynico email address after buying the domain: info@codebynico.ca?
+  // create codebynico email address after buying the domain: nico@codebynico.ca?
+
   return (
     <div className={styles.footerContainer} ref={footerContainerRef}>
       <motion.div
@@ -46,9 +46,9 @@ export const Footer = () => {
                   width={80}
                   className={styles.profilePicture}
                 />
-                <h1>Let's Work</h1>
+                <h2>Let's Build</h2>
               </div>
-              <h1>Together</h1>
+              <h2>Together</h2>
               <div className={styles.footerCTAButtons}>
                 <a href="mailto:nicolas.buisson@mail.mcgill.ca">
                   <Button>nicolas.buisson@mail.mcgill.ca</Button>
