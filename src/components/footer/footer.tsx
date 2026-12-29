@@ -10,6 +10,7 @@ import Image from "next/image";
 import { EXIT_INSTANTLY } from "@/utils/motion";
 import { PageTransitionLink } from "../pageTransition/pageTransitionLink";
 import { FooterCurves } from "./footerCurves";
+import { WaveHand } from "../waveHand/waveHand";
 
 export const Footer = () => {
   const footerContainerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +47,12 @@ export const Footer = () => {
                 scrollYProgress={scrollYProgress}
               />
               <PageTransitionLink href="/contact">
-                <Button className={styles.footerCTAButton}>Get in Touch</Button>
+                <Button className={`${styles.footerCTAButton} waveTrigger`}>
+                  <span className={styles.footerCTAButtonContent}>
+                    Get in Touch
+                    <WaveHand />
+                  </span>
+                </Button>
               </PageTransitionLink>
             </div>
             <hr className={styles.footerLine} />

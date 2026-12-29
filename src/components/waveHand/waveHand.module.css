@@ -1,0 +1,39 @@
+.waveHand {
+  display: inline-block;
+  width: 1.1em;
+  height: auto;
+  flex-shrink: 0;
+  transform-origin: 100% 100%;
+}
+
+:global(.waveTrigger):hover .waveHand {
+  animation: wave 2s 1;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    animation-timing-function: ease-in-out;
+    transform: rotate(0);
+  }
+  10%,
+  90% {
+    animation-timing-function: ease-in-out;
+    transform: rotate(8deg);
+  }
+  25%,
+  75% {
+    animation-timing-function: ease-in-out;
+    transform: rotate(-15deg);
+  }
+  50% {
+    animation-timing-function: ease-in-out;
+    transform: rotate(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.waveTrigger):hover .waveHand {
+    animation: none;
+  }
+}
