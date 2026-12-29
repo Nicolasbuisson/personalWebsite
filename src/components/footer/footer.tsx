@@ -29,7 +29,7 @@ export const Footer = () => {
   // create codebynico email address after buying the domain: nico@codebynico.ca?
 
   return (
-    <div className={styles.footerContainer} ref={footerContainerRef}>
+    <div className={styles.footerContainer} ref={footerContainerRef} data-footer>
       <motion.div
         style={{ height: circleHeight }}
         className={styles.footerCircleContainer}

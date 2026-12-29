@@ -68,11 +68,17 @@
 }
 
 .footerCTA {
-  padding-block-start: 6rem;
+  padding-block-start: 4rem;
   width: fit-content;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
+}
+
+@media (width >= 1080px) {
+  .footerCTA {
+    padding-block-start: 6rem;
+  }
 }
 
 .footerCTA h2 {
@@ -87,7 +93,7 @@
    out. The svg itself is full screen width and extends up past this box. */
 .footerCurves {
   position: relative;
-  margin-block-start: 3rem;
+  margin-block-start: 4rem;
 }
 
 .footerCurvesSvg {

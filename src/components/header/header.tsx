@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./header.module.css";
 import { Nav } from "../nav/nav";
 import gsap from "gsap";
@@ -29,57 +29,66 @@ type HeaderProps = {
 
 export const Header = ({ onWhite = false }: HeaderProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [
-    scrolledMoreThanWindowInnerHeight,
-    setScrolledMoreThanWindowInnerHeight,
-  ] = useState<boolean>(false);
 
   const burger = useRef<HTMLDivElement>(null);
+  const pastHero = useRef<boolean>(false);
+  const inFooter = useRef<boolean>(false);
 
   const lenis = useLenis(); // to enable/disable scrolling
 
+  // burger only shows between the hero and the footer
+  const updateVisibility = () => {
+    if (!burger.current) return;
+    gsap.to(burger.current, {
+      scale: pastHero.current && !inFooter.current ? 1 : 0,
+      duration: 0.25,
+      ease: "power1.out",
+    });
+  };
+
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.to(burger.current, {
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 0,
-        end: window.innerHeight,
-        onLeave: () => {
-          gsap.to(burger.current, {
-            scale: 1,
-            duration: 0.25,
-            ease: "power1.out",
-          });
-        },
-        onEnterBack: () => {
-          gsap.to(burger.current, {
-            scale: 0,
-            duration: 0.25,
-            ease: "power1.out",
-          });
-        },
+    const heroTrigger = ScrollTrigger.create({
+      start: 0,
+      end: () => window.innerHeight,
+      onLeave: () => {
+        pastHero.current = true;
+        updateVisibility();
+      },
+      onEnterBack: () => {
+        pastHero.current = false;
+        updateVisibility();
       },
     });
-    () => {
-      tween.kill();
-      tween.scrollTrigger?.kill();
-    };
-  }, []);
 
-  useEffect(() => {
-    const updateScrolledMoreThanWindowInnerHeight = () => {
-      setScrolledMoreThanWindowInnerHeight(
-        document.documentElement.scrollTop >=
-          document.documentElement.clientHeight,
-      );
-    };
-    window.addEventListener("scroll", updateScrolledMoreThanWindowInnerHeight);
-    () => {
-      window.removeEventListener(
-        "scroll",
-        updateScrolledMoreThanWindowInnerHeight,
-      );
+    // hide the burger in the footer on smaller screens only. Triggers created
+    // inside mm.add are killed automatically when the query stops matching
+    const mm = gsap.matchMedia();
+    mm.add("(max-width: 1080px)", () => {
+      const footer = document.querySelector("[data-footer]");
+      if (!footer) return; // not every page has a footer
+      ScrollTrigger.create({
+        trigger: footer,
+        start: "top 100px",
+        onEnter: () => {
+          inFooter.current = true;
+          updateVisibility();
+        },
+        onLeaveBack: () => {
+          inFooter.current = false;
+          updateVisibility();
+        },
+      });
+      return () => {
+        // resized past 1080px while in the footer: show the burger again
+        inFooter.current = false;
+        updateVisibility();
+      };
+    });
+
+    return () => {
+      heroTrigger.kill();
+      mm.revert();
     };
   }, []);
 
@@ -88,14 +97,15 @@ export const Header = ({ onWhite = false }: HeaderProps) => {
       <div ref={burger} className={styles.header}>
         <div
           onClick={() => {
-            gsap.to(burger.current, {
-              scale:
-                isOpen && !scrolledMoreThanWindowInnerHeight
-                  ? 0 // closing
-                  : 1, // opening
-              duration: 0.25,
-              ease: "power1.out",
-            });
+            if (isOpen) {
+              updateVisibility(); // closing
+            } else {
+              gsap.to(burger.current, {
+                scale: 1, // opening
+                duration: 0.25,
+                ease: "power1.out",
+              });
+            }
             isOpen ? lenis?.start() : lenis?.stop();
             setIsOpen(!isOpen);
           }}

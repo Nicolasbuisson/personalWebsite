@@ -18,7 +18,7 @@ import {
 
 const WORDS = ["humanly unique", "unforgettable", "genuinely yours"];
 
-const BAND_ENDS = [0.7, 0.75, 0.8];
+const BAND_ENDS = [0.8, 0.85, 0.9];
 // where each band stops, as a fraction of the screen width
 
 // The curves are slices of the same shape as footerCircle: an ellipse 120% of
