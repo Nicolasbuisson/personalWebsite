@@ -169,8 +169,6 @@ export const FooterCurves = (props: IFooterCurvesProps) => {
                 curveLength={getCurveLength(width, depth, startX, endX)}
                 textOffset={getCurveLength(width, depth, startX, textX)}
                 bandWidth={bandWidth}
-                svgWidth={width}
-                svgHeight={svgHeight}
                 drawProgress={drawProgress[i]}
                 textProgress={textProgress[i]}
               />
@@ -189,8 +187,6 @@ interface IFooterCurveProps {
   // where the word's centre ends up, as a distance along the curve
   textOffset: number;
   bandWidth: number;
-  svgWidth: number;
-  svgHeight: number;
   drawProgress: MotionValue<number>;
   textProgress: MotionValue<number>;
 }
@@ -203,13 +199,10 @@ const FooterCurve = (props: IFooterCurveProps) => {
     curveLength,
     textOffset,
     bandWidth,
-    svgWidth,
-    svgHeight,
     drawProgress,
     textProgress,
   } = props;
   const pathId = `${id}-curve`;
-  const maskId = `${id}-mask`;
   const textRef = useRef<SVGTextElement>(null);
   const textPathRef = useRef<SVGTextPathElement>(null);
   const [textWidth, setTextWidth] = useState(0);
@@ -242,40 +235,30 @@ const FooterCurve = (props: IFooterCurveProps) => {
 
   return (
     <g>
-      {/* draws the band in along its path */}
-      <mask
-        id={maskId}
-        maskUnits="userSpaceOnUse"
-        x={0}
-        y={0}
-        width={svgWidth}
-        height={svgHeight}
-      >
-        <motion.path
-          d={d}
-          fill="none"
-          stroke="white"
-          strokeWidth={bandWidth + 2 * BAND_BORDER + 2}
-          strokeLinecap="round"
-          style={{ pathLength: drawProgress }}
-        />
-      </mask>
-      <g mask={`url(#${maskId})`}>
-        {/* a wider white stroke under the band shows as its border */}
-        <path
-          d={d}
-          className={styles.footerCurveBorder}
-          strokeWidth={bandWidth + 2 * BAND_BORDER}
-          strokeLinecap="round"
-        />
-        <path
-          id={pathId}
-          d={d}
-          className={styles.footerCurve}
-          strokeWidth={bandWidth}
-          strokeLinecap="round"
-        />
-      </g>
+      {/* the text follows its own copy of the path: pathLength sets a
+          pathLength attribute on the drawn paths, which would rescale
+          textPath's startOffset */}
+      <defs>
+        <path id={pathId} d={d} />
+      </defs>
+      {/* Both strokes are drawn in along the path. Each dash ends in its own
+          round cap, so the front of the band keeps its rounded end and
+          border while it draws. The wider white stroke under the band shows
+          as its border. */}
+      <motion.path
+        d={d}
+        className={styles.footerCurveBorder}
+        strokeWidth={bandWidth + 2 * BAND_BORDER}
+        strokeLinecap="round"
+        style={{ pathLength: drawProgress }}
+      />
+      <motion.path
+        d={d}
+        className={styles.footerCurve}
+        strokeWidth={bandWidth}
+        strokeLinecap="round"
+        style={{ pathLength: drawProgress }}
+      />
       <text
         ref={textRef}
         className={styles.footerCurveText}
