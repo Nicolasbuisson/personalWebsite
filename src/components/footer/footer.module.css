@@ -80,25 +80,47 @@
   font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1.1;
+  text-align: center;
+  margin-inline: auto;
 }
 
-.footerCTAPictureContainer {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+/* Holds the space between the CTA title and buttons where the curves bottom
+   out. The svg itself is full screen width and extends up past this box. */
+.footerCurves {
+  position: relative;
+  margin-block-start: 3rem;
 }
 
-.profilePicture {
-  display: inline;
-  object-fit: cover;
-  border-radius: 50%;
+.footerCurvesSvg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  display: block;
+  pointer-events: none;
 }
 
-.footerCTAButtons {
-  margin-block-start: 2rem;
-  margin-block-end: 2rem;
-  display: flex;
-  gap: 1rem;
+.footerCurve {
+  fill: none;
+  stroke: var(--clr-accent);
+}
+
+.footerCurveBorder {
+  fill: none;
+  stroke: var(--clr-white);
+}
+
+.footerCurveText {
+  fill: var(--clr-white);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.footerCTAButton {
+  margin-block: 2rem;
+  margin-inline: auto;
+  font-size: var(--fs-h4);
 }
 
 .copyrightContainer {

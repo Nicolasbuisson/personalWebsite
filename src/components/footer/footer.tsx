@@ -9,9 +9,11 @@ import { Time } from "../time/time";
 import Image from "next/image";
 import { EXIT_INSTANTLY } from "@/utils/motion";
 import { PageTransitionLink } from "../pageTransition/pageTransitionLink";
+import { FooterCurves } from "./footerCurves";
 
 export const Footer = () => {
   const footerContainerRef = useRef<HTMLDivElement>(null);
+  const footerCircleRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: footerContainerRef,
@@ -32,31 +34,20 @@ export const Footer = () => {
         className={styles.footerCircleContainer}
         exit={EXIT_INSTANTLY}
       >
-        <div className={styles.footerCircle}></div>
+        <div className={styles.footerCircle} ref={footerCircleRef}></div>
       </motion.div>
       <div className={styles.footerClipPathContainer}>
         <div className={styles.footerStickyContainer}>
           <footer className={styles.footerSticky}>
             <div className={styles.footerCTA}>
-              <div className={styles.footerCTAPictureContainer}>
-                <Image
-                  src={"/images/nico/footerProfile.jpg"}
-                  alt="Nicolas profile picture"
-                  height={80}
-                  width={80}
-                  className={styles.profilePicture}
-                />
-                <h2>Let's Build</h2>
-              </div>
-              <h2>Together</h2>
-              <div className={styles.footerCTAButtons}>
-                <a href="mailto:nicolas.buisson@mail.mcgill.ca">
-                  <Button>nicolas.buisson@mail.mcgill.ca</Button>
-                </a>
-                <a href="tel:+15146499611">
-                  <Button>+1 514-649-9611</Button>
-                </a>
-              </div>
+              <h2>Let's Build Something</h2>
+              <FooterCurves
+                circleRef={footerCircleRef}
+                scrollYProgress={scrollYProgress}
+              />
+              <PageTransitionLink href="/contact">
+                <Button className={styles.footerCTAButton}>Get in Touch</Button>
+              </PageTransitionLink>
             </div>
             <hr className={styles.footerLine} />
             <div className={styles.copyrightContainer}>
