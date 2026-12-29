@@ -63,7 +63,9 @@ export const Footer = () => {
             </div>
             <hr className={styles.footerLine} />
             <div className={styles.footerContent}>
-              <div className={styles.footerContentColumn}>
+              <div
+                className={`${styles.footerContentColumn} ${styles.footerNavColumn}`}
+              >
                 <h4>Navigation</h4>
                 <div className={styles.footerNav}>
                   <PageTransitionLink href="/">Home</PageTransitionLink>
@@ -74,15 +76,21 @@ export const Footer = () => {
                   </PageTransitionLink>
                 </div>
               </div>
-              <div className={styles.footerContentColumn}>
+              <div
+                className={`${styles.footerContentColumn} ${styles.footerLocationColumn}`}
+              >
                 <h4>Based in</h4>
                 <div>Montreal, Canada</div>
               </div>
-              <div className={styles.footerContentColumn}>
+              <div
+                className={`${styles.footerContentColumn} ${styles.footerTimeColumn}`}
+              >
                 <h4>Local time</h4>
                 <Time />
               </div>
-              <div className={styles.footerContentColumn}>
+              <div
+                className={`${styles.footerContentColumn} ${styles.footerSocialsColumn}`}
+              >
                 <h4>Socials</h4>
                 <Socials />
               </div>

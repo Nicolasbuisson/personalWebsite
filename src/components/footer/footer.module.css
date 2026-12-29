@@ -96,6 +96,18 @@
   margin-block-start: 4rem;
 }
 
+@media (width <=640px) {
+  .footerCurves {
+    margin-block-start: 3rem;
+  }
+}
+
+@media (width <=480px) {
+  .footerCurves {
+    margin-block-start: 2rem;
+  }
+}
+
 .footerCurvesSvg {
   position: absolute;
   bottom: 0;
@@ -148,8 +160,8 @@
 .footerContent {
   padding-block: 1rem;
   padding-inline: 4rem;
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-auto-flow: column;
   justify-content: space-between;
 }
 
@@ -207,15 +219,45 @@
   width: 110%;
 }
 
-@media (width <= 880px) {
+@media (width < 880px) {
+  .footerContent {
+    padding-inline: 2rem;
+    gap: 1rem;
+  }
+}
+
+/* 2x2: the icon offset is kept so local time lines up with the socials
+   icons next to it, like on desktop */
+@media (640px <= width < 880px) {
+  .footerContent {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      "nav location"
+      "socials time";
+    justify-content: stretch;
+  }
+  .footerNavColumn {
+    grid-area: nav;
+  }
+  .footerLocationColumn {
+    grid-area: location;
+  }
+  .footerTimeColumn {
+    grid-area: time;
+  }
+  .footerSocialsColumn {
+    grid-area: socials;
+  }
+}
+
+@media (width < 640px) {
   .footerContainer {
     --footer-content-icon-offset: 0px;
     --footer-content-subtitle-margin-block-end: 0.125rem;
   }
   .footerContent {
-    padding-inline: 2rem;
-    flex-direction: column;
-    gap: 1rem;
-    justify-content: unset;
+    grid-auto-flow: row;
+    justify-content: start;
   }
 }
