@@ -14,3 +14,69 @@
 .background {
   object-fit: cover;
 }
+
+/* Title words flank the body in the photo. Positions are fractions of the
+   rendered image, whose size under object-fit: cover is the larger of the
+   viewport-filling dimensions (desktop image is 16:9). */
+.title {
+  --img-w: max(100vw, 177.78vh);
+  --img-h: max(100vh, 56.25vw);
+  /* Body spans ~34.6%–68.2% of the image width, so it's centered slightly
+     right of the image center (see padding-inline below). */
+  --body-w: calc(var(--img-w) * 0.336);
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  /* Middle column can shrink so the words stay on screen when the viewport
+     is too narrow to fit them beside the body. */
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, var(--body-w)) minmax(
+      max-content,
+      1fr
+    );
+  align-items: center;
+  /* Equal gutters, plus extra left padding to shift the grid's center onto
+     the body (padding moves the center by half its width). */
+  --gutter: 2rem;
+  padding-inline: calc(var(--gutter) + var(--img-w) * 0.029) var(--gutter);
+  color: var(--clr-white);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Image center sits at the viewport center, so offset from there.
+   FullStack sits just above the shoulders (~45% of the image height). */
+.titleLeft {
+  grid-column: 1;
+  justify-self: end;
+  transform: translateY(calc(var(--img-h) * -0.08));
+}
+
+.titleRight {
+  grid-column: 3;
+  justify-self: start;
+}
+
+/* Mobile image: the body fills the width, so the title sits on one line at
+   the bottom, with the sliding text above it. --title-fs is inherited by the
+   sliding text to offset itself by the title's height. */
+@media (max-width: 540px) {
+  .main {
+    /* --fs-h1 is too wide for one line on small phones */
+    --title-fs: min(var(--fs-h1), 9vw);
+    --title-padding-bottom: 2rem;
+  }
+
+  .title {
+    display: flex;
+    align-items: flex-end;
+    column-gap: 0.25em;
+    padding: 0 1.5rem var(--title-padding-bottom);
+    font-size: var(--title-fs);
+    white-space: nowrap;
+  }
+
+  .titleLeft {
+    transform: none;
+  }
+}

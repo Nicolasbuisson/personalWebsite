@@ -49,6 +49,10 @@ export const HomeHero = () => {
           className={styles.background}
         />
       </picture>
+      <h1 className={styles.title}>
+        <span className={styles.titleLeft}>FullStack</span>{" "}
+        <span className={styles.titleRight}>Developer</span>
+      </h1>
       <Header />
       <SlidingText />
     </main>
