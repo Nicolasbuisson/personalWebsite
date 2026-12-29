@@ -21,7 +21,7 @@ const {
   props: { srcSet: mobileSrcSet, sizes: mobileSizes },
 } = getImageProps({
   ...common,
-  src: "/images/nico/heroMobile.jpg", // 2:3
+  src: "/images/nico/heroMobileFixFinal.jpg", // 2:3
   sizes: "(max-aspect-ratio: 2/3) 67vh, 100vw",
 });
 
@@ -29,7 +29,7 @@ const {
   props: { srcSet: desktopSrcSet, ...desktopProps },
 } = getImageProps({
   ...common,
-  src: "/images/nico/heroDesktop.jpg", // 16:9
+  src: "/images/nico/heroDesktopFixFinal.jpeg", // 16:9
   sizes: "(max-aspect-ratio: 16/9) 178vh, 100vw",
 });
 
