@@ -2,15 +2,24 @@
 import { ReactNode, useEffect, useRef } from "react";
 import styles from "./button.module.css";
 import gsap from "gsap";
+import { PageTransitionLink } from "../pageTransition/pageTransitionLink";
 
 interface IButtonProps {
   onClick?: () => void;
   children?: ReactNode;
   className?: string;
+  isPageLink?: boolean;
+  href?: string;
 }
 
 export const Button = (props: IButtonProps) => {
-  const { onClick, children, className = "" } = props;
+  const {
+    onClick,
+    children,
+    className = "",
+    isPageLink = false,
+    href = "/",
+  } = props;
 
   const circle = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline>(null);
@@ -55,6 +64,28 @@ export const Button = (props: IButtonProps) => {
     }, 300);
   };
 
+  const content = (
+    <>
+      <div>{children}</div>
+      <div ref={circle} className={styles.circle}></div>
+    </>
+  );
+
+  // render the link itself as the root element (instead of wrapping the button)
+  // so margins passed through className aren't part of the clickable area
+  if (isPageLink) {
+    return (
+      <PageTransitionLink
+        href={href}
+        className={`${styles.roundedButton} ${styles.link} ${className}`}
+        onMouseEnter={manageMouseEnter}
+        onMouseLeave={manageMouseLeave}
+      >
+        {content}
+      </PageTransitionLink>
+    );
+  }
+
   return (
     <button
       className={`${styles.roundedButton} ${className}`}
@@ -62,8 +93,7 @@ export const Button = (props: IButtonProps) => {
       onMouseEnter={manageMouseEnter}
       onMouseLeave={manageMouseLeave}
     >
-      <div>{children}</div>
-      <div ref={circle} className={styles.circle}></div>
+      {content}
     </button>
   );
 };

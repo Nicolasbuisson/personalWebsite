@@ -46,14 +46,16 @@ export const Footer = () => {
                 circleRef={footerCircleRef}
                 scrollYProgress={scrollYProgress}
               />
-              <PageTransitionLink href="/contact">
-                <Button className={`${styles.footerCTAButton} waveTrigger`}>
-                  <span className={styles.footerCTAButtonContent}>
-                    Get in Touch
-                    <WaveHand />
-                  </span>
-                </Button>
-              </PageTransitionLink>
+              <Button
+                isPageLink
+                href="/contact"
+                className={`${styles.footerCTAButton} waveTrigger`}
+              >
+                <span className={styles.footerCTAButtonContent}>
+                  Get in Touch
+                  <WaveHand />
+                </span>
+              </Button>
             </div>
             <hr className={styles.footerLine} />
             <div className={styles.copyrightContainer}>

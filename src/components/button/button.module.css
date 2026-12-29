@@ -14,6 +14,12 @@
   transition: all 0.4s linear;
 }
 
+/* anchors stretch to full width with display: flex, buttons shrink to fit */
+/* :where() keeps specificity at 0 so widths passed through className win */
+:where(.link) {
+  width: fit-content;
+}
+
 .roundedButton div:first-of-type {
   z-index: 1;
 }
